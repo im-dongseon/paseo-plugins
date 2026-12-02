@@ -1,0 +1,9 @@
+{
+  "id": "paseo-ollama-usage",
+  "name": "Ollama Cloud 사용량",
+  "description": "Ollama Cloud의 세션(5시간)·주간(7일) 사용률과 리셋 시각을 Paseo 사용량 목록에 표시합니다.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.11.0"
+  }
+}
