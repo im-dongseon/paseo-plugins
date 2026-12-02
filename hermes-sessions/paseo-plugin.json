@@ -1,0 +1,9 @@
+{
+  "id": "paseo-hermes-sessions",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.3"
+  },
+  "name": "Hermes 세션",
+  "description": "Hermes의 Discord·Telegram 게이트웨이 대화를 Paseo에서 읽기 전용으로 열람합니다."
+}
