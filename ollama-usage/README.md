@@ -1,28 +1,30 @@
-# paseo-ollama-usage
+# ollama-usage
 
-Ollama Cloud usage in [Paseo](https://paseo.sh)'s Usage list: the 5-hour session window and the 7-day weekly window, each with the reset time Ollama reports.
+Paseo 사용량 목록에 Ollama Cloud의 5시간 세션 창과 7일 주간 창을, Ollama가 알려주는 리셋 시각과 함께 표시합니다.
 
 ```
-Session   6.9% used · resets 12-02 04:00Z
-Weekly   14.8% used · resets 12-07 00:00Z
+Session   8.7% used · resets 12-02 04:00Z
+Weekly   15.1% used · resets 12-07 00:00Z
 ```
 
-## How it works
+English: [README.en.md](README.en.md)
 
-A Paseo usage source. On refresh it reads the Ollama Cloud API key OpenCode keeps in `~/.local/share/opencode/auth.json` (or `$XDG_DATA_HOME/opencode/auth.json`) and calls `GET https://ollama.com/api/balance`. The key is never stored, logged, or returned; only a hash identifies the account. Paseo caches usage reports for five minutes.
+## 동작 방식
 
-Credit plans (monthly USD allowance) have no session or weekly windows; the plugin then shows the remaining included credit instead.
+Paseo 사용량 소스입니다. 갱신할 때마다 OpenCode가 `~/.local/share/opencode/auth.json`(또는 `$XDG_DATA_HOME/opencode/auth.json`)에 보관한 Ollama Cloud API 키를 읽어 `GET https://ollama.com/api/balance`를 호출합니다. 키는 저장하거나 로깅하거나 반환하지 않고, 계정 식별에는 해시만 씁니다. Paseo는 사용량 리포트를 5분 캐시합니다.
 
-## Install
+크레딧 플랜(월 USD 한도)에는 세션·주간 창이 없으므로, 그때는 남은 포함 크레딧을 대신 표시합니다.
+
+## 설치
 
 ```bash
 git clone https://github.com/im-dongseon/paseo-plugins.git
 paseo plugin install "$PWD/paseo-plugins/ollama-usage"
 ```
 
-Requires Paseo 0.11 or later and an Ollama Cloud login in OpenCode.
+Paseo 0.11 이상과 OpenCode에 등록된 Ollama Cloud 로그인이 필요합니다.
 
-## Notes
+## 참고
 
-- `GET ollama.com/api/balance` is documented at <https://docs.ollama.com/api/balance>.
-- Local models do not count toward either window.
+- `GET ollama.com/api/balance`는 <https://docs.ollama.com/api/balance>에 문서화되어 있습니다.
+- 로컬 모델은 두 창에 포함되지 않습니다.

@@ -2,6 +2,8 @@
 
 버전 `0.1.0` · 요구 Paseo `>=0.17.3`
 
+English: [README.en.md](README.en.md)
+
 Paseo UI에서 Hermes의 **Discord·Telegram 게이트웨이 대화를 읽기 전용으로 열람**하고, 그 기록을 새 세션의 첫 프롬프트로 넘겨 대화를 이어가는 플러그인입니다.
 
 - 사이드바 상단에 `Hermes 세션` 항목 → 목록/전문 화면

@@ -1,17 +1,19 @@
 # paseo-plugins
 
-[Paseo](https://paseo.sh) plugins, one folder per plugin. Each folder is a standalone plugin with its own manifest, `package.json`, README, CHANGELOG, and a copy of the license.
+[Paseo](https://paseo.sh) 플러그인 모음입니다. 폴더 하나가 플러그인 하나이고, 각 폴더는 자체 manifest·`package.json`·README·CHANGELOG·라이선스 사본을 갖춘 독립 플러그인입니다.
 
-| Plugin | Version | Requires |
+English: [README.en.md](README.en.md)
+
+| 플러그인 | 버전 | 요구 사항 |
 | --- | --- | --- |
 | [`hermes-sessions`](hermes-sessions) | 0.1.0 | Paseo >= 0.17.3 |
 | [`ollama-usage`](ollama-usage) | 0.1.0 | Paseo >= 0.11.0 |
 
 ## hermes-sessions — 0.1.0
 
-Browses the Hermes gateway's Discord and Telegram conversations inside Paseo, read-only, with a source filter, title, last activity, and message count. Any conversation can be continued: the transcript is wrapped as a seed for a new Paseo agent, which the plugin opens without asking for extra input.
+Hermes 게이트웨이의 Discord·Telegram 대화를 Paseo 안에서 읽기 전용으로 열람합니다. 출처 필터(전체·디스코드·텔레그램), 제목, 마지막 활동, 메시지 수를 보여줍니다. 아무 대화나 **이어가기**로 새 Paseo 에이전트의 시드로 넘길 수 있고, 추가 입력 없이 그 에이전트가 바로 열립니다.
 
-Requires a Hermes gateway whose conversation database exists on the daemon machine. Details in [`hermes-sessions/README.md`](hermes-sessions/README.md) and [`design.md`](hermes-sessions/design.md).
+데몬 머신에 Hermes 게이트웨이 대화 DB(`$HERMES_HOME/state.db`)가 있어야 합니다. 자세한 내용은 [`hermes-sessions/README.md`](hermes-sessions/README.md)와 [`design.md`](hermes-sessions/design.md)에 있습니다.
 
 ```bash
 paseo plugin install "$PWD/paseo-plugins/hermes-sessions"
@@ -19,26 +21,26 @@ paseo plugin install "$PWD/paseo-plugins/hermes-sessions"
 
 ## ollama-usage — 0.1.0
 
-Adds Ollama Cloud to Paseo's Usage list: the 5-hour session window and the 7-day weekly window, each with the reset time Ollama reports. On credit plans, where those windows do not exist, it shows the remaining included credit instead.
+Paseo 사용량 목록에 Ollama Cloud를 추가합니다. 5시간 세션 창과 7일 주간 창의 사용률을, Ollama가 알려주는 리셋 시각과 함께 표시합니다. 두 창이 없는 크레딧 플랜에서는 남은 포함 크레딧을 대신 보여줍니다.
 
-Reads the Ollama Cloud API key that OpenCode stores in `auth.json` and calls `ollama.com/api/balance`; the key is never stored or returned. Paseo caches usage reports for five minutes. Details in [`ollama-usage/README.md`](ollama-usage/README.md).
+OpenCode가 `auth.json`에 저장한 Ollama Cloud API 키를 읽어 `ollama.com/api/balance`를 호출하며, 키는 저장하거나 반환하지 않습니다. Paseo는 사용량 리포트를 5분 캐시합니다. 자세한 내용은 [`ollama-usage/README.md`](ollama-usage/README.md)에 있습니다.
 
 ```bash
 paseo plugin install "$PWD/paseo-plugins/ollama-usage"
 ```
 
-## Install
+## 설치
 
 ```bash
 git clone https://github.com/im-dongseon/paseo-plugins.git
 ```
 
-Then install the folders you want with the command shown under each plugin. A directory install follows the working copy, so `git pull` plus `paseo plugin reload <id>` picks up changes.
+그다음 원하는 플러그인의 명령으로 설치합니다. 디렉터리 설치는 워킹카피를 그대로 쓰므로, `git pull` 후 `paseo plugin reload <id>`로 변경을 반영합니다.
 
-## Add a plugin
+## 플러그인 추가
 
-Create `plugin-id/` with `paseo plugin init` (or by hand), make sure `npm run typecheck` passes inside it, add a CHANGELOG entry and a LICENSE copy, then add it to the table above.
+`plugin-id/` 폴더를 `paseo plugin init`(또는 직접)으로 만들고, 그 안에서 `npm run typecheck`가 통과하는지 확인한 뒤 CHANGELOG 항목과 LICENSE 사본을 넣고 위 표에 행을 추가합니다.
 
-## License
+## 라이선스
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. [LICENSE](LICENSE) 참고.
