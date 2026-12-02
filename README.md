@@ -1,28 +1,20 @@
-# paseo-ollama-usage
+# paseo-plugins
 
-Ollama Cloud usage in [Paseo](https://paseo.sh)'s Usage list: the 5-hour session window and the 7-day weekly window, each with the reset time Ollama reports.
+[Paseo](https://paseo.sh) plugins, one folder per plugin. Each folder is a standalone plugin with its own `paseo-plugin.json` and `package.json`, installed by path.
 
-```
-Session   6.9% used · resets 12-02 04:00Z
-Weekly   14.8% used · resets 12-07 00:00Z
-```
+| Plugin | What it does |
+| --- | --- |
+| [`ollama-usage`](ollama-usage) | Ollama Cloud session (5h) and weekly (7d) usage with reset times, in Paseo's Usage list |
 
-## How it works
-
-A Paseo usage source. On refresh it reads the Ollama Cloud API key OpenCode keeps in `~/.local/share/opencode/auth.json` (or `$XDG_DATA_HOME/opencode/auth.json`) and calls `GET https://ollama.com/api/balance`. The key is never stored, logged, or returned; only a hash identifies the account. Paseo caches usage reports for five minutes.
-
-Credit plans (monthly USD allowance) have no session or weekly windows; the plugin then shows the remaining included credit instead.
-
-## Install
+## Install a plugin
 
 ```bash
-git clone https://github.com/im-dongseon/paseo-ollama-usage.git
-paseo plugin install "$PWD/paseo-ollama-usage"
+git clone https://github.com/im-dongseon/paseo-plugins.git
+paseo plugin install "$PWD/paseo-plugins/ollama-usage"
 ```
 
-Requires Paseo 0.11 or later and an Ollama Cloud login in OpenCode.
+Each plugin's folder has its own README with setup notes.
 
-## Notes
+## Add a plugin
 
-- `GET ollama.com/api/balance` is documented at <https://docs.ollama.com/api/balance>.
-- Local models do not count toward either window.
+Create `plugin-id/` with `paseo plugin init` (or by hand), make sure `npm run typecheck` passes inside it, then add a row to the table above.
