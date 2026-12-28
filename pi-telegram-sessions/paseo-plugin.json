@@ -1,0 +1,9 @@
+{
+  "id": "paseo-pi-telegram-sessions",
+  "name": "pi 텔레그램 세션",
+  "description": "pi Telegram 봇의 대화 세션을 Paseo에서 읽기 전용으로 열람하고 새 세션으로 이어갑니다.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.18.2"
+  }
+}

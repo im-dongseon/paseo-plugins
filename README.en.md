@@ -6,17 +6,17 @@
 
 | Plugin | Version | Requires |
 | --- | --- | --- |
-| [`hermes-sessions`](hermes-sessions) | 0.1.0 | Paseo >= 0.17.3 |
+| [`pi-telegram-sessions`](pi-telegram-sessions) | 0.1.0 | Paseo >= 0.18.2 |
 | [`ollama-usage`](ollama-usage) | 0.1.0 | Paseo >= 0.11.0 |
 
-## hermes-sessions — 0.1.0
+## pi-telegram-sessions — 0.1.0
 
-Browses the Hermes gateway's Discord and Telegram conversations inside Paseo, read-only, with a source filter, title, last activity, and message count. Any conversation can be continued: the transcript is wrapped as a seed for a new Paseo agent, which the plugin opens without asking for extra input.
+Browses the pi Telegram bot's sessions inside Paseo, read-only, and continues a chosen conversation as a seed for a new Paseo agent. Includes date-grouped lists, message timestamps, Markdown replies, and transcript or seed copy.
 
-Requires a Hermes gateway conversation database (`$HERMES_HOME/state.db`) on the daemon machine. Details in [`hermes-sessions/README.en.md`](hermes-sessions/README.en.md) and [`design.md`](hermes-sessions/design.md).
+Requires the pi Telegram session store (`~/.pi/agent/sessions/--home-ubuntu--/`) on the daemon machine. Details in [`pi-telegram-sessions/README.en.md`](pi-telegram-sessions/README.en.md).
 
 ```bash
-paseo plugin install "$PWD/paseo-plugins/hermes-sessions"
+paseo plugin install "$PWD/paseo-plugins/pi-telegram-sessions"
 ```
 
 ## ollama-usage — 0.1.0

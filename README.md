@@ -6,17 +6,17 @@ English: [README.en.md](README.en.md)
 
 | 플러그인 | 버전 | 요구 사항 |
 | --- | --- | --- |
-| [`hermes-sessions`](hermes-sessions) | 0.1.0 | Paseo >= 0.17.3 |
+| [`pi-telegram-sessions`](pi-telegram-sessions) | 0.1.0 | Paseo >= 0.18.2 |
 | [`ollama-usage`](ollama-usage) | 0.1.0 | Paseo >= 0.11.0 |
 
-## hermes-sessions — 0.1.0
+## pi-telegram-sessions — 0.1.0
 
-Hermes 게이트웨이의 Discord·Telegram 대화를 Paseo 안에서 읽기 전용으로 열람합니다. 출처 필터(전체·디스코드·텔레그램), 제목, 마지막 활동, 메시지 수를 보여줍니다. 아무 대화나 **이어가기**로 새 Paseo 에이전트의 시드로 넘길 수 있고, 추가 입력 없이 그 에이전트가 바로 열립니다.
+pi Telegram 봇의 대화 세션을 Paseo 안에서 읽기 전용으로 열람하고, 선택한 대화를 **이어가기**로 새 Paseo 에이전트의 시드로 넘깁니다. 날짜별 목록, 메시지 시각, Markdown 답변, 대화·시드 복사를 지원합니다.
 
-데몬 머신에 Hermes 게이트웨이 대화 DB(`$HERMES_HOME/state.db`)가 있어야 합니다. 자세한 내용은 [`hermes-sessions/README.md`](hermes-sessions/README.md)와 [`design.md`](hermes-sessions/design.md)에 있습니다.
+데몬 머신에 pi 텔레그램 세션 저장소(`~/.pi/agent/sessions/--home-ubuntu--/`)가 있어야 합니다. 자세한 내용은 [`pi-telegram-sessions/README.md`](pi-telegram-sessions/README.md)에 있습니다.
 
 ```bash
-paseo plugin install "$PWD/paseo-plugins/hermes-sessions"
+paseo plugin install "$PWD/paseo-plugins/pi-telegram-sessions"
 ```
 
 ## ollama-usage — 0.1.0
