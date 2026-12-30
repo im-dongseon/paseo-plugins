@@ -11,7 +11,7 @@ Weekly   15.1% used · resets 12-07 00:00Z
 
 ## How it works
 
-A Paseo usage source. On refresh it reads the Ollama Cloud API key OpenCode keeps in `~/.local/share/opencode/auth.json` (or `$XDG_DATA_HOME/opencode/auth.json`) and calls `GET https://ollama.com/api/balance`. The key is never stored, logged, or returned; only a hash identifies the account. Paseo caches usage reports for five minutes.
+A Paseo usage source. On refresh it reads the Ollama Cloud API key from `OLLAMA_API_KEY` first, falling back to `~/.local/share/opencode/auth.json` (or `$XDG_DATA_HOME/opencode/auth.json`), and calls `GET https://ollama.com/api/balance`. The key is never stored, logged, or returned; only a hash identifies the account. Paseo caches usage reports for five minutes.
 
 Credit plans (monthly USD allowance) have no session or weekly windows; the plugin then shows the remaining included credit instead.
 
@@ -22,7 +22,7 @@ git clone https://github.com/im-dongseon/paseo-plugins.git
 paseo plugin install "$PWD/paseo-plugins/ollama-usage"
 ```
 
-Requires Paseo 0.11 or later and an Ollama Cloud login in OpenCode.
+Requires Paseo 0.11 or later and either `OLLAMA_API_KEY` in the daemon environment or an Ollama Cloud login in OpenCode.
 
 ## Notes
 

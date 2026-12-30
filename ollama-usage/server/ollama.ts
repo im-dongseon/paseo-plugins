@@ -11,12 +11,16 @@ import {
 } from "@getpaseo/plugin/server/usage"
 
 const PROVIDER = "ollama-cloud"
+const ENV_KEY = "OLLAMA_API_KEY"
 const BALANCE_URL = "https://ollama.com/api/balance"
 const SESSION_SECONDS = 5 * 60 * 60
 const WEEKLY_SECONDS = 7 * 24 * 60 * 60
 const REQUEST_TIMEOUT_MS = 15_000
 
-export const input = z.object({ store: z.string().min(1) }).strict()
+export const input = z.union([
+  z.object({ source: z.literal("env"), env: z.string().min(1) }).strict(),
+  z.object({ store: z.string().min(1) }).strict(),
+])
 
 interface Limit {
   remaining_percent?: number
@@ -38,20 +42,40 @@ function opencodeAuthPath(): string {
   return join(base, "opencode", "auth.json")
 }
 
-async function readKey(store: string): Promise<string | undefined> {
-  const auth = JSON.parse(await readFile(store, "utf8")) as Record<string, { key?: unknown }>
-  const key = auth[PROVIDER]?.key
+function readEnvKey(name: string): string | undefined {
+  const key = process.env[name]
   return typeof key === "string" && key.trim().length > 0 ? key.trim() : undefined
+}
+
+async function readStoreKey(store: string): Promise<string | undefined> {
+  try {
+    const auth = JSON.parse(await readFile(store, "utf8")) as Record<string, { key?: unknown }>
+    const key = auth[PROVIDER]?.key
+    return typeof key === "string" && key.trim().length > 0 ? key.trim() : undefined
+  } catch {
+    return undefined
+  }
 }
 
 function isLimit(value: Limit | undefined): value is Limit & { remaining_percent: number } {
   return typeof value?.remaining_percent === "number"
 }
 
-/** The same OpenCode login, found in the store the input names. */
+/** Discovers Ollama Cloud credentials from OLLAMA_API_KEY first, falling back to OpenCode's auth.json. */
 export async function discover() {
+  const envKey = readEnvKey(ENV_KEY)
+  if (envKey) {
+    return [
+      {
+        key: hashAccountKey(`${PROVIDER}:${envKey}`),
+        label: "Ollama Cloud",
+        harness: "Environment",
+        input: { source: "env" as const, env: ENV_KEY },
+      },
+    ]
+  }
   const store = opencodeAuthPath()
-  const key = await readKey(store)
+  const key = await readStoreKey(store)
   if (!key) return []
   return [
     {
@@ -68,9 +92,12 @@ export async function discover() {
  * (session 5h, weekly 7d) and, on credit plans, a monthly USD allowance.
  */
 export async function fetchUsage(raw: unknown): Promise<UsageReport> {
-  const { store } = input.parse(raw)
-  const key = await readKey(store)
-  if (!key) throw new Error("OpenCode has no Ollama Cloud login")
+  const parsed = input.parse(raw)
+  const isEnv = "source" in parsed
+  const key = isEnv ? readEnvKey(parsed.env) : await readStoreKey(parsed.store)
+  if (!key) {
+    throw new Error(isEnv ? `${parsed.env} is not set` : "OpenCode has no Ollama Cloud login")
+  }
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
@@ -85,7 +112,7 @@ export async function fetchUsage(raw: unknown): Promise<UsageReport> {
   }
 
   if (response.status === 401 || response.status === 403) {
-    return unavailable({ kind: "rejected", status: response.status, refreshedBy: "opencode" })
+    return unavailable({ kind: "rejected", status: response.status, refreshedBy: isEnv ? "env" : "opencode" })
   }
   if (!response.ok) return { status: "error", error: `ollama.com returned ${response.status}` }
 

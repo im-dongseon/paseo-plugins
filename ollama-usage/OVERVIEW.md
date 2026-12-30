@@ -12,13 +12,13 @@ Ollama reports how much of each window is used and when it resets, so both value
 
 ## How it works
 
-The plugin registers a usage source with the Paseo daemon. On refresh it reads the Ollama Cloud API key that OpenCode stores at `~/.local/share/opencode/auth.json` (or `$XDG_DATA_HOME/opencode/auth.json`) and calls `GET https://ollama.com/api/balance` with that key. The key is never copied, logged, or returned; only a hash of it is used as the account identifier.
+The plugin registers a usage source with the Paseo daemon. On refresh it reads the Ollama Cloud API key from `OLLAMA_API_KEY` first, falling back to OpenCode's `~/.local/share/opencode/auth.json` (or `$XDG_DATA_HOME/opencode/auth.json`), and calls `GET https://ollama.com/api/balance` with that key. The key is never copied, logged, or returned; only a hash of it is used as the account identifier.
 
 Paseo caches usage reports for five minutes. The Ollama endpoint allows ten requests per minute per user, so this stays well inside the limit.
 
 ## Setup
 
-Sign in to Ollama Cloud once with OpenCode, so `auth.json` holds an `ollama-cloud` key. No key is stored by the plugin itself.
+Provide `OLLAMA_API_KEY` to the Paseo daemon environment (for example via OpenBao / `bao-env-exec`), or sign in to Ollama Cloud once with OpenCode so `auth.json` holds an `ollama-cloud` key. No key is stored by the plugin itself.
 
 ## Limits
 
